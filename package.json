@@ -1,0 +1,29 @@
+{
+  "name": "base-miniapp",
+  "version": "1.0.0",
+  "description": "A Base mini-app that lets supporters mint an NFT with eth or my coin in Zora",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bioxim/base-miniapp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bioxim/base-miniapp/issues"
+  },
+  "homepage": "https://github.com/bioxim/base-miniapp#readme",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "dotenv": "^17.2.3",
+    "hardhat": "^2.26.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0"
+  }
+}
