@@ -1,17 +1,24 @@
-import { ethers } from "hardhat";
+import hre from "hardhat";
 
 async function main() {
-  // Dirección de tu token Bioxim en Base (✅ agregamos 0x)
-  const bioximAddress = "0x68e29187a831b5ba1b9e07051e55fb878eb9c93c"; 
+  // 1. Obtén 'ethers' desde el HRE
+  const { ethers } = hre;
 
-  // Precio por NFT en Bioxim (ej: 10 Bioxim con 18 decimales)
-  const price = ethers.utils.parseUnits("10", 18);
+  // --- CAMBIO AQUÍ ---
+  // Usamos la dirección del WETH (Wrapped Ether) en Base Sepolia.
+  // Es un token ERC-20, lo que cumple con la lógica de tu contrato.
+  const wethSepoliaAddress = "0x4200000000000000000000000000000000000006"; 
+  // -------------------
+
+  // Precio por NFT en WETH (ej: 0.01 WETH con 18 decimales)
+  // Nota: Cambié el precio a algo más común para el gas de prueba.
+  const price = ethers.parseUnits("0.01", 18); 
 
   // Obtener la fábrica del contrato
   const SupporterNFT = await ethers.getContractFactory("SupporterNFT");
 
-  // Desplegar pasando los parámetros del constructor
-  const supporterNFT = await SupporterNFT.deploy(bioximAddress, price);
+  // Desplegar pasando los parámetros del constructor: WETH Address y Price
+  const supporterNFT = await SupporterNFT.deploy(wethSepoliaAddress, price);
 
   await supporterNFT.waitForDeployment();
 
